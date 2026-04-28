@@ -482,51 +482,166 @@
     font-size: 1.15rem;
   }
 
+  .room-badge {
+    font-size: 0.65rem;
+  }
+
   .turn-banner {
-    margin: 0 16px 16px;
-    padding: 10px 16px;
+    margin: 0 12px 12px;
+    padding: 8px 12px;
   }
 
   .turn-message {
-    font-size: 0.88rem;
+    font-size: 0.85rem;
   }
 
   .game-layout {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
     padding: 0 12px;
   }
 
-  .panel-left {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .panel-right {
-    grid-column: 1;
-    grid-row: 3;
-  }
-  .board-area {
-    grid-column: 1;
-    grid-row: 2;
+  .panel-left, .panel-right {
+    width: 100%;
   }
 
+  /* Stack panels side-by-side even on small screens to save space */
+  .game-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .panel-left { grid-column: 1; }
+  .panel-right { grid-column: 2; }
+  .board-area { grid-column: 1 / span 2; }
+
   .logo-title {
-    font-size: 2.4rem;
+    font-size: 2.2rem;
   }
 
   .rules-card {
-    padding: 24px;
+    padding: 20px;
   }
 
   .seq-pill {
-    width: 34px;
-    height: 34px;
-    font-size: 0.8rem;
-    border-radius: 10px;
+    width: 30px;
+    height: 30px;
+    font-size: 0.75rem;
+    border-radius: 8px;
   }
 
   .sequence-tracker {
-    gap: 6px;
-    padding: 24px 12px 36px;
+    gap: 4px;
+    padding: 16px 8px 32px;
+  }
+
+  .lobby-btn {
+    padding: 14px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ==========================================
+   Role Reveal Overlay
+   ========================================== */
+
+.role-reveal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 14, 26, 0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  animation: revealFadeIn 0.5s ease-out forwards, revealFadeOut 0.5s ease-in 2.5s forwards;
+}
+
+.role-reveal-content {
+  text-align: center;
+  animation: revealContentSlide 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.role-icon {
+  font-size: 5rem;
+  display: block;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.2));
+}
+
+.role-subtitle {
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.role-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.player-1-theme .role-title {
+  color: var(--p1-light);
+  text-shadow: 0 0 30px var(--p1-glow);
+}
+
+.player-2-theme .role-title {
+  color: var(--p2-light);
+  text-shadow: 0 0 30px var(--p2-glow);
+}
+
+.role-divider {
+  height: 4px;
+  width: 60px;
+  margin: 24px auto;
+  border-radius: 2px;
+}
+
+.player-1-theme .role-divider { background: var(--p1-primary); }
+.player-2-theme .role-divider { background: var(--p2-primary); }
+
+.role-hint {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+@keyframes revealFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes revealFadeOut {
+  from { opacity: 1; pointer-events: auto; }
+  to { opacity: 0; pointer-events: none; }
+}
+
+@keyframes revealContentSlide {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .role-title {
+    font-size: 2.5rem;
+  }
+  .role-icon {
+    font-size: 4rem;
+  }
+  .role-hint {
+    font-size: 0.85rem;
   }
 }

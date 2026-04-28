@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useMultiplayerGame } from './hooks/useMultiplayerGame';
 import GameBoard from './components/GameBoard';
 import PlayerPanel from './components/PlayerPanel';
@@ -18,6 +18,16 @@ function App() {
   } = useMultiplayerGame();
 
   const [inputRoomId, setInputRoomId] = useState('');
+  const [showRoleReveal, setShowRoleReveal] = useState(false);
+
+  // Trigger reveal when player role is first assigned
+  useEffect(() => {
+    if (playerNumber && gameState && !showRoleReveal) {
+      setShowRoleReveal(true);
+      const timer = setTimeout(() => setShowRoleReveal(false), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [playerNumber, !!gameState]);
 
   /* ---------- Lobby / Start Screen ---------- */
   if (!playerNumber || !gameState) {
@@ -144,12 +154,26 @@ function App() {
         ))}
       </div>
 
+      {/* Winner modal */}
       {gameState.winner && (
         <WinnerModal
           winner={gameState.winner}
           scores={gameState.scores}
           onRestart={restartGame}
         />
+      )}
+
+      {/* Role Reveal Overlay */}
+      {showRoleReveal && (
+        <div className={`role-reveal-overlay player-${playerNumber}-theme`}>
+          <div className="role-reveal-content">
+            <span className="role-icon">{playerNumber === 1 ? '👑' : '⚔️'}</span>
+            <p className="role-subtitle">You are</p>
+            <h2 className="role-title">Player {playerNumber}</h2>
+            <div className="role-divider"></div>
+            <p className="role-hint">Your turn will be outlined in {playerNumber === 1 ? 'Blue' : 'Red'}</p>
+          </div>
+        </div>
       )}
     </div>
   );
