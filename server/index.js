@@ -1,10 +1,14 @@
 const express = require('express');
 const http = require('http');
+const path = require('path');
 const { Server } = require('socket.io');
 const cors = require('cors');
 
 const app = express();
 app.use(cors());
+
+// Serve the built React frontend in production
+app.use(express.static(path.join(__dirname, '..', 'dist')));
 
 const server = http.createServer(app);
 const io = new Server(server, {
@@ -239,6 +243,11 @@ io.on('connection', (socket) => {
       }
     });
   });
+});
+
+// Catch-all route to serve the React app for any unknown paths (SPA routing)
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'dist', 'index.html'));
 });
 
 const PORT = process.env.PORT || 3001;

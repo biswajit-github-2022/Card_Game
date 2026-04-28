@@ -1,7 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
 import { io, Socket } from 'socket.io-client';
 
-const SOCKET_URL = 'http://localhost:3001';
+// In production, connect to the same server serving the page.
+// In development, connect to the local backend on port 3001.
+const SOCKET_URL = import.meta.env.PROD
+  ? window.location.origin
+  : 'http://localhost:3001';
 
 export interface CardData {
   id: number;
