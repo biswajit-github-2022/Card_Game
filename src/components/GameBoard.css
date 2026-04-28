@@ -31,17 +31,28 @@
 }
 
 /* Responsive */
-@media (max-width: 700px) {
+@media (max-width: 768px) {
   .cards-grid {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
   }
 }
 
 @media (max-width: 480px) {
   .cards-grid {
+    /* Use flexbox on small screens to center the items in the last row */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 8px;
   }
+  
+  .card-slot {
+    /* Width for 3 cards per row (approx 33% minus gap) */
+    width: calc(33.33% - 8px);
+    max-width: 100px; /* Limits size so they don't get too big */
+  }
+  
   .game-board {
     padding: 0 8px;
   }

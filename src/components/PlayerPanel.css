@@ -158,19 +158,37 @@
 }
 
 /* Responsive */
-@media (max-width: 900px) {
+@media (max-width: 600px) {
   .player-panel {
-    padding: 18px;
+    padding: 12px;
+    border-radius: var(--border-radius);
+  }
+  .panel-header {
+    margin-bottom: 12px;
+    gap: 10px;
   }
   .player-avatar {
-    width: 40px;
-    height: 40px;
-    font-size: 1.2rem;
-  }
-  .player-name {
+    width: 32px;
+    height: 32px;
     font-size: 1rem;
   }
+  .player-name {
+    font-size: 0.9rem;
+  }
+  .player-badge {
+    font-size: 0.65rem;
+  }
+  .panel-stats {
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  .stat {
+    padding: 6px;
+  }
+  .stat-label {
+    font-size: 0.55rem;
+  }
   .stat-value {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
   }
 }
