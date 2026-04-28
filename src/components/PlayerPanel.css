@@ -1,0 +1,176 @@
+/* ==========================================
+   Player Panel
+   ========================================== */
+
+.player-panel {
+  position: relative;
+  background: var(--bg-glass);
+  border: 1.5px solid var(--card-border);
+  border-radius: var(--border-radius-lg);
+  padding: 24px;
+  transition: all var(--transition-medium);
+  overflow: hidden;
+}
+
+/* Glow backdrop */
+.panel-glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity var(--transition-medium);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.player-1 .panel-glow {
+  background: linear-gradient(135deg, var(--p1-glow) 0%, transparent 60%);
+}
+.player-2 .panel-glow {
+  background: linear-gradient(135deg, var(--p2-glow) 0%, transparent 60%);
+}
+
+/* Active state */
+.player-panel.active {
+  border-color: transparent;
+}
+.player-panel.active .panel-glow {
+  opacity: 1;
+}
+
+.player-1.active {
+  box-shadow: var(--shadow-glow-p1);
+  border-color: var(--p1-primary);
+}
+.player-2.active {
+  box-shadow: var(--shadow-glow-p2);
+  border-color: var(--p2-primary);
+}
+
+/* Header */
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.player-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.player-1 .player-avatar {
+  background: var(--p1-bg);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+.player-2 .player-avatar {
+  background: var(--p2-bg);
+  border: 1px solid rgba(244, 63, 94, 0.2);
+}
+
+.player-name {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.player-badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+  transition: color var(--transition-fast);
+}
+
+.player-1 .active-badge {
+  color: var(--p1-light);
+}
+.player-2 .active-badge {
+  color: var(--p2-light);
+}
+
+/* Stats */
+.panel-stats {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stat {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--border-radius-sm);
+  padding: 12px;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+}
+
+.player-1 .stat-value.highlight {
+  color: var(--p1-light);
+}
+.player-2 .stat-value.highlight {
+  color: var(--p2-light);
+}
+
+/* Progress bar */
+.progress-track {
+  height: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 100px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.player-1 .progress-fill {
+  background: linear-gradient(90deg, var(--p1-primary), var(--p1-light));
+}
+.player-2 .progress-fill {
+  background: linear-gradient(90deg, var(--p2-primary), var(--p2-light));
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .player-panel {
+    padding: 18px;
+  }
+  .player-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+  .player-name {
+    font-size: 1rem;
+  }
+  .stat-value {
+    font-size: 1.2rem;
+  }
+}
